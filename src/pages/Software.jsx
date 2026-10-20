@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { SOFTWARE, SOFTWARE_SLUGS } from '../data/software'
 import { whatsappUrl, trackContact } from '../lib/contact'
+import { track } from '../lib/tracking'
 
 // index.html fixa título, descrição e canonical da home; cada página ajusta os seus e devolve ao sair.
 function setPageMeta({ title, description, url }) {
@@ -44,6 +45,11 @@ export default function Software() {
     })
     return restore
   }, [slug, software, pathname])
+
+  // Só depende do slug: o redirecionamento /software ↔ /projetos não conta duas visitas.
+  useEffect(() => {
+    if (software) track('ViewContent', { content_name: software.name, content_ids: [slug], content_type: 'product' })
+  }, [slug])
 
   if (!software) return <Navigate to="/" replace />
   if (custom !== pathname.startsWith('/projetos')) {
