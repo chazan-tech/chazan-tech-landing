@@ -16,6 +16,10 @@ No linter, formatter, or test suite configured.
 
 React 18 + Vite 6 + Tailwind CSS 3. React Router: `/` (home, anchor navigation), `/quem-somos`, `/contato` (reuses ContactSection), `/faq` (reuses FAQ + FAQPage JSON-LD), `/software/:slug` and `/projetos/:slug` (product pages, data in `src/data/software.js`). No state management library. No backend — contact form submits via [FormSubmit.co](https://formsubmit.co) AJAX to `contato@chazantech.com.br`.
 
+## Hosting
+
+Cloudflare Pages (build `npm run build`, output `dist`). `public/_redirects` sends every route to `index.html` (React Router) and `public/_headers` sets the cache of static files. `vercel.json` does the same on Vercel and stays only while the old deploy is kept as fallback (issue #1); delete it together with the Vercel project.
+
 ## Architecture
 
 Single `App.jsx` that composes all sections in order:

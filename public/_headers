@@ -1,0 +1,19 @@
+# Cache dos arquivos estáticos no Cloudflare Pages (o mesmo que o vercel.json fazia).
+# Os arquivos de /assets têm hash no nome: podem ficar em cache "para sempre".
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/team/*
+  Cache-Control: public, max-age=2592000
+
+/logo-dark.png
+  Cache-Control: public, max-age=2592000
+
+/logo-light.png
+  Cache-Control: public, max-age=2592000
+
+/favicon.png
+  Cache-Control: public, max-age=2592000
