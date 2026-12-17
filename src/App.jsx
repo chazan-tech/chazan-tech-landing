@@ -6,6 +6,7 @@ import Hero           from './components/Hero'
 import Process        from './components/Process'
 import Services       from './components/Services'
 import Projects       from './components/Projects'
+import LiveProjects   from './components/LiveProjects'
 import WhyChazan      from './components/WhyChazan'
 import FAQ            from './components/FAQ'
 import Footer         from './components/Footer'
@@ -24,6 +25,7 @@ function Home() {
       <Navbar />
       <main>
         <Hero />
+        <LiveProjects />
         <Projects />
         <Services />
         <Process />

@@ -1,5 +1,10 @@
 // Softwares vendidos pela Chazan Tech. Cada slug vira a página /software/:slug.
-// Vídeo institucional (opcional): video: { src: '/videos/pedro.mp4', poster: '/videos/pedro.jpg' }
+// Vídeo (opcional), em um dos dois formatos:
+//   video: { youtube: 'ID_DO_VIDEO' }                                   → recomendado: não pesa no site
+//   video: { src: '/videos/condfin.mp4', poster: '/videos/condfin.jpg' } → arquivo em public/videos/
+//   Acrescente vertical: true para gravação de celular (em pé). O Cloudflare Pages
+//   recusa arquivo acima de 25 MB: vídeo maior vai pelo YouTube (pode ser "não listado").
+// Selos das lojas (opcional): stores: { appStore: 'https://apps.apple.com/...', googlePlay: 'https://play.google.com/...' }
 // Para mostrar prints do produto, coloque as imagens em public/software/ e liste em `images`.
 export const SOFTWARE = {
   condfin: {
@@ -33,6 +38,12 @@ export const SOFTWARE = {
     ],
     cta: 'Agendar demonstração com a minha carteira',
     message: 'Olá! Quero ver o CondFin funcionando com a carteira da minha administradora.',
+    // App público nas duas lojas desde 03/12/2026 (mesmos links do rodapé do CondFin).
+    stores: {
+      appStore: 'https://apps.apple.com/br/app/condfin/id6838802250',
+      googlePlay: 'https://play.google.com/store/apps/details?id=br.com.condfin.app',
+    },
+    video: null,
     images: [],
   },
   'gestao-financeira': {
@@ -66,6 +77,7 @@ export const SOFTWARE = {
     ],
     cta: 'Agendar demonstração completa',
     message: 'Olá! Quero ver o sistema de Gestão Financeira da Chazan Tech funcionando.',
+    video: null,
     images: [],
   },
   // pedro: {
@@ -134,6 +146,7 @@ export const SOFTWARE = {
     link: { href: 'https://natal.semprecrianca.org/', label: 'Ver a plataforma no ar' },
     cta: 'Quero um sistema assim para a minha organização',
     message: 'Olá! Vi o projeto do Sempre Criança e quero um sistema parecido para a minha organização.',
+    video: null,
     images: [],
   },
   'banco-de-talentos': {
@@ -167,6 +180,7 @@ export const SOFTWARE = {
     ],
     cta: 'Desenhar o meu processo de cadastro',
     message: 'Olá! Quero saber como o Banco de Talentos pode resolver o cadastro de pessoas da minha organização.',
+    video: null,
     images: [],
   },
 }

@@ -105,6 +105,15 @@ function ProjectCard({ slug, project }) {
       <h3 className="text-deep font-semibold text-lg">{project.name}</h3>
       <p className="text-deep/40 text-xs mt-1 mb-3 sm:min-h-[2rem]">{project.audience}</p>
       <p className="text-deep/60 text-sm leading-relaxed">{project.tagline}</p>
+      {project.stores && (
+        <p className="mt-3 inline-flex items-center gap-1.5 text-deep/50 text-xs">
+          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2" />
+            <path d="M11 18h2" />
+          </svg>
+          App na App Store e no Google Play
+        </p>
+      )}
 
       <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-electric text-sm font-semibold group-hover:text-electric-light transition-colors">
         {custom ? 'Conhecer o projeto' : 'Conhecer o software'}

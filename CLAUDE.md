@@ -25,7 +25,7 @@ Cloudflare Pages (build `npm run build`, output `dist`). `public/_redirects` sen
 Single `App.jsx` that composes all sections in order:
 
 ```
-Navbar → Hero → Projects → Services → Process → WhyChazan → FAQ (3-question teaser) → Footer (contact lives on `/contato`)
+Navbar → Hero → LiveProjects ("Projetos no ar") → Projects → Services → Process → WhyChazan → FAQ (3-question teaser) → Footer (contact lives on `/contato`)
 ```
 
 All components are in `src/components/`. There are no scroll-reveal or entrance animations on purpose: content is visible on first paint.
@@ -67,3 +67,9 @@ Every section follows the same header structure: eyebrow label (electric, upperc
 Data arrays (cards, steps, comparisons) are defined as `const` at the top of each file, outside the component, so the JSX stays clean.
 
 Sub-components within a file (e.g. `StepCard`, `DiffCard`, `BottomCallout`) are defined in the same file as their parent — not extracted to separate files unless reused elsewhere.
+
+## Product pages: video, store badges, "Projetos no ar"
+
+- **Video:** `video` in `src/data/software.js`, either `{ youtube: 'ID' }` (preferred: loads only on click, via youtube-nocookie) or `{ src, poster }` for a file in `public/videos/`. Add `vertical: true` for phone recordings. Cloudflare Pages rejects files over 25 MB.
+- **Store badges:** `stores: { appStore, googlePlay }` (CondFin has both). Rendered by `StoreBadges.jsx` in the product hero; the project card shows a short "App na App Store e no Google Play" note. Clicks fire the custom pixel event `AppStoreClick`.
+- **Projetos no ar** (`LiveProjects.jsx`): every number needs a source noted next to it; `value: null` hides it. No client names. A testimonial goes in only with the client's written authorization.

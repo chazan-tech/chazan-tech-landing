@@ -43,3 +43,8 @@ export function initTracking() {
 export function track(event, params) {
   if (typeof window !== 'undefined' && window.fbq) window.fbq('track', event, params)
 }
+
+// Evento próprio (fora da lista padrão da Meta), por exemplo o clique nos selos das lojas.
+export function trackCustom(event, params) {
+  if (typeof window !== 'undefined' && window.fbq) window.fbq('trackCustom', event, params)
+}

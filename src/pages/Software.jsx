@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { SOFTWARE, SOFTWARE_SLUGS } from '../data/software'
 import { whatsappUrl, trackContact } from '../lib/contact'
 import { track } from '../lib/tracking'
+import StoreBadges from '../components/StoreBadges'
 
 // index.html fixa título, descrição e canonical da home; cada página ajusta os seus e devolve ao sair.
 function setPageMeta({ title, description, url }) {
@@ -94,25 +95,25 @@ export default function Software() {
                 </a>
               )}
             </div>
+
+            {software.stores && (
+              <div className="mt-8">
+                <p className="text-white/40 text-xs uppercase tracking-widest mb-3">App para celular</p>
+                <StoreBadges stores={software.stores} product={software.name} />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Vídeo institucional (opcional) */}
+      {/* Vídeo (opcional) */}
       {software.video && (
-        <section className="py-16 bg-white line-grid">
+        <section className="py-16 md:py-20 bg-white line-grid">
           <div className="max-w-6xl mx-auto px-6 flex flex-col items-center">
-            <video
-              src={software.video.src}
-              poster={software.video.poster}
-              controls
-              playsInline
-              preload="none"
-              className="w-full max-w-[340px] rounded-xl border border-deep/10 bg-deep"
-            >
-              Seu navegador não suporta vídeo.
-            </video>
-            <p className="text-deep/40 text-xs mt-3">Veja o {software.name} em funcionamento</p>
+            <span className="text-electric font-semibold text-sm tracking-widest uppercase mb-6">
+              Veja o {software.name} em funcionamento
+            </span>
+            <ProductVideo video={software.video} name={software.name} />
           </div>
         </section>
       )}
@@ -215,5 +216,64 @@ function DemoButton({ software }) {
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
       </svg>
     </a>
+  )
+}
+
+// YouTube só carrega depois do clique (sem cookies nem peso antes disso); arquivo próprio usa <video>.
+function ProductVideo({ video, name }) {
+  const [playing, setPlaying] = useState(false)
+  const frame = video.vertical
+    ? 'w-full max-w-[340px] aspect-[9/16]'
+    : 'w-full max-w-4xl aspect-video'
+
+  if (!video.youtube) {
+    return (
+      <video
+        src={video.src}
+        poster={video.poster}
+        controls
+        playsInline
+        preload="none"
+        className={`${frame} rounded-xl border border-deep/10 bg-deep object-contain`}
+      >
+        Seu navegador não suporta vídeo.
+      </video>
+    )
+  }
+
+  if (playing) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
+        title={`Vídeo do ${name}`}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        className={`${frame} rounded-xl border border-deep/10 bg-deep`}
+      />
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setPlaying(true)
+        track('ViewContent', { content_name: `${name} (vídeo)`, content_ids: [video.youtube], content_type: 'video' })
+      }}
+      className={`${frame} group relative overflow-hidden rounded-xl border border-deep/10 bg-deep`}
+      aria-label={`Assistir ao vídeo do ${name}`}
+    >
+      <img
+        src={video.poster || `https://i.ytimg.com/vi/${video.youtube}/hqdefault.jpg`}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+      />
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="w-16 h-16 rounded-full bg-electric text-deep flex items-center justify-center shadow-electric-lg group-hover:scale-105 transition-transform">
+          <svg className="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+      </span>
+    </button>
   )
 }
