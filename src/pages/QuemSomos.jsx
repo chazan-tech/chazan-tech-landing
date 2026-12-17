@@ -71,28 +71,28 @@ export default function QuemSomos() {
         <div className="absolute inset-0 dot-grid opacity-60" aria-hidden="true" />
         <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(0,206,209,0.12),transparent)] pointer-events-none" aria-hidden="true" />
 
-        <div className="relative max-w-6xl mx-auto px-6 py-24 w-full">
+        <div className="relative max-w-7xl mx-auto px-6 py-24 w-full">
           <PageHeroContent />
         </div>
       </section>
 
       {/* ── Story ─────────────────────────────────────────────── */}
       <section className="py-24 md:py-32 bg-white line-grid">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <Story />
         </div>
       </section>
 
       {/* ── Team ──────────────────────────────────────────────── */}
       <section className="py-24 md:py-32 bg-deep">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <Team />
         </div>
       </section>
 
       {/* ── Values ────────────────────────────────────────────── */}
       <section className="py-24 md:py-32 bg-white line-grid">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <Values />
         </div>
       </section>

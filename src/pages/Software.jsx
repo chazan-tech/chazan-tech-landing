@@ -68,7 +68,7 @@ export default function Software() {
         <div className="absolute inset-0 dot-grid opacity-60" aria-hidden="true" />
         <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[radial-gradient(closest-side,rgba(0,206,209,0.12),transparent)] pointer-events-none" aria-hidden="true" />
 
-        <div className="relative max-w-6xl mx-auto px-6 py-24 md:py-28">
+        <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-28">
           <div className="max-w-3xl">
             <span className="inline-block text-electric text-xs font-semibold tracking-[0.15em] uppercase border border-electric/25 rounded-full px-4 py-1.5 mb-6">
               {custom ? 'Projeto sob medida' : 'Software Chazan Tech'}
@@ -109,7 +109,7 @@ export default function Software() {
       {/* Vídeo (opcional) */}
       {software.video && (
         <section className="py-16 md:py-20 bg-white line-grid">
-          <div className="max-w-6xl mx-auto px-6 flex flex-col items-center">
+          <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
             <span className="text-electric font-semibold text-sm tracking-widest uppercase mb-6">
               Veja o {software.name} em funcionamento
             </span>
@@ -121,7 +121,7 @@ export default function Software() {
       {/* Screenshots (opcional) */}
       {software.images.length > 0 && (
         <section className="py-16 bg-white line-grid">
-          <div className="max-w-6xl mx-auto px-6 grid gap-6 md:grid-cols-2">
+          <div className="max-w-7xl mx-auto px-6 grid gap-6 md:grid-cols-2">
             {software.images.map((src) => (
               <img key={src} src={src} alt={`Tela do ${software.name}`} loading="lazy" className="rounded-xl border border-deep/10 w-full" />
             ))}
@@ -131,7 +131,7 @@ export default function Software() {
 
       {/* Features */}
       <section className="py-24 md:py-28 bg-white line-grid">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mb-14">
             <span className="text-electric font-semibold text-sm tracking-widest uppercase">O que faz</span>
             <h2 className="text-3xl md:text-4xl font-bold text-deep mt-3 leading-tight">
@@ -151,7 +151,7 @@ export default function Software() {
 
       {/* How it works */}
       <section className="py-24 md:py-28 bg-deep">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mb-14">
             <span className="text-electric font-semibold text-sm tracking-widest uppercase">Como funciona</span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-3 leading-tight">Em três passos</h2>

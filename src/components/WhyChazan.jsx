@@ -44,7 +44,7 @@ const DIFFERENTIALS = [
 export default function WhyChazan() {
   return (
     <section id="diferenciais" className="py-16 md:py-24 bg-white line-grid">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
         <div className="max-w-2xl mb-10">

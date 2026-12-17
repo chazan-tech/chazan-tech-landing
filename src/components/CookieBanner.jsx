@@ -33,7 +33,7 @@ export default function CookieBanner() {
         role="dialog"
         aria-label="Aviso de cookies e privacidade"
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
 
           {/* Text */}
           <div className="flex items-start gap-3 min-w-0">

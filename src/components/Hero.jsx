@@ -20,7 +20,7 @@ export default function Hero() {
       />
 
       {/* ── Content ───────────────────────────────────────── */}
-      <div className="relative max-w-6xl mx-auto px-6 pt-32 pb-28 md:pt-0 md:pb-20 w-full">
+      <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-28 md:pt-0 md:pb-20 w-full">
         <div className="max-w-3xl">
           {/* Badge */}
           <div

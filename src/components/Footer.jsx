@@ -19,7 +19,7 @@ const PROJECTS = ['condfin', 'gestao-financeira', 'banco-de-talentos', 'sempre-c
 export default function Footer() {
   return (
     <footer className="bg-deep-darker border-t border-white/8">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr_auto] items-start gap-8 md:gap-10">
 
           {/* Brand */}

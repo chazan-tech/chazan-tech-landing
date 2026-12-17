@@ -24,7 +24,7 @@ export default function LiveProjects() {
   return (
     <section id="no-ar" className="relative py-14 md:py-16 bg-deep-darker overflow-hidden">
       <div className="absolute inset-0 dot-grid opacity-30" aria-hidden="true" />
-      <div className="relative max-w-6xl mx-auto px-6">
+      <div className="relative max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-2.5 mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-electric animate-pulse-slow" aria-hidden="true" />
           <span className="text-electric font-semibold text-sm tracking-widest uppercase">Projetos no ar</span>

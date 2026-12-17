@@ -87,7 +87,7 @@ const SERVICES = [
 export default function Services() {
   return (
     <section id="servicos" className="py-16 md:py-24 bg-deep">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
         <div className="max-w-2xl mb-10">
